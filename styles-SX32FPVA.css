@@ -1,0 +1,1 @@
+html,body{font-family:sans-serif;background-color:#e8e8f0;color:#1a1a1a}button{background-color:#2d2d5e;color:#fff;border:none;padding:8px 20px;border-radius:6px;cursor:pointer;font-size:14px;margin:4px}button:hover{background-color:#1a1a2e;color:#fff}button:disabled{background-color:#99b;color:#e0e0e0;cursor:not-allowed}main{max-width:800px;margin:2rem auto;padding:0 2rem}
