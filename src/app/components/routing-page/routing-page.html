@@ -1,0 +1,69 @@
+<h1>Routing</h1>
+<p>Routing is how Angular maps a URL to a component. When the user visits a URL, Angular looks it up in app.routes.ts and renders the matching component.</p>
+
+<h2>How it works</h2>
+<pre>
+User visits /bindings
+      ↓
+Angular checks app.routes.ts
+      ↓
+finds: {{ '{' }} path: 'bindings', component: BindingsComponent {{ '}' }}
+      ↓
+renders BindingsComponent inside &lt;router-outlet&gt;
+</pre>
+
+<h2>app.routes.ts</h2>
+<pre>
+export const routes: Routes = [
+  {{ '{' }} path: '',           redirectTo: '/home', pathMatch: 'full' {{ '}' }},
+  {{ '{' }} path: 'home',       component: HomeComponent {{ '}' }},
+  {{ '{' }} path: 'components', component: ComponentsPageComponent {{ '}' }},
+  {{ '{' }} path: 'bindings',   component: BindingsComponent {{ '}' }},
+  {{ '{' }} path: 'routing',    component: RoutingPageComponent {{ '}' }},
+  {{ '{' }} path: 'services',   component: ServicesPageComponent {{ '}' }},
+  {{ '{' }} path: '**',         redirectTo: '/home' {{ '}' }},
+];
+</pre>
+
+<h2>app.html</h2>
+<p>The navbar uses routerLink to navigate. The router-outlet is where the matched component renders.</p>
+<pre>
+&lt;nav&gt;
+  &lt;a routerLink="/home"&gt;Home&lt;/a&gt;
+  &lt;a routerLink="/components"&gt;Components&lt;/a&gt;
+  &lt;a routerLink="/bindings"&gt;Bindings&lt;/a&gt;
+&lt;/nav&gt;
+
+&lt;router-outlet&gt;&lt;/router-outlet&gt;  ← page renders here
+</pre>
+
+<h2>Navigating in code</h2>
+<p>Sometimes you need to navigate after something happens — like after a user logs in. Use the Router service for that.</p>
+<pre>
+import {{ '{' }} Router {{ '}' }} from '@angular/router';
+
+constructor(private router: Router) {{ '{' }}{{ '}' }}
+
+afterLogin() {{ '{' }}
+  this.router.navigate(['/home']);
+{{ '}' }}
+</pre>
+
+<h2>Protecting routes</h2>
+<p>An auth guard blocks access to a route unless a condition is met — like being logged in.</p>
+<pre>
+// app.routes.ts
+{{ '{' }} path: 'search', component: SearchComponent, canActivate: [authGuard] {{ '}' }}
+
+// auth.guard.ts
+export const authGuard = () => {{ '{' }}
+  if (auth.isLoggedIn()) return true;
+  router.navigate(['/login']);
+  return false;
+{{ '}' }};
+</pre>
+
+<h2>Key rules</h2>
+<p><strong>path and routerLink must match exactly.</strong> If path is 'bindings' then routerLink must be "/bindings".</p>
+<p><strong>router-outlet is the placeholder.</strong> Every routed page renders inside it.</p>
+<p><strong>** is the catch-all.</strong> Any URL that doesn't match goes here — put it last.</p>

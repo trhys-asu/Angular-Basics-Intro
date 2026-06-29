@@ -1,0 +1,44 @@
+<h1>Learn Angular Basics</h1>
+<p>A hands-on intro to the core concepts you need to build with Angular.</p>
+
+<h2>What is Angular?</h2>
+<p>Angular is a framework for building web apps. Every piece of UI 
+is a <strong>component</strong> -- a TypeScript class paired with 
+an HTML template. Components are organized into pages using a 
+<strong>router</strong>, and data is fetched through <strong>services</strong>.</p>
+
+<h2>The mental model</h2>
+<pre>
+    URL         ---> Router         ---> Component
+    /search     ---> app.routes     ---> SubscriberSearch
+    /profile    ---> app.routes     ---> UserProfile
+</pre>
+
+<pre>
+    Component = .ts file (brain) + .html file (face)
+
+    .ts holds your data and logic
+    .html displays it and listens for user actions
+</pre>
+
+<pre>
+    Component   --> Service     --> Backend API     --> Database
+    asks            fetches         returns             stores
+</pre>
+
+<h2>The 4 binding symbols</h2>
+<pre>
+    {{ "{{" }} value {{ "}}"}}        --> display text on page
+    [ ]                               --> set an HTML attribute or property
+    ( )                               --> listen for user action
+    [()]                              --> two-way sync between input and .ts
+</pre>
+
+<h2>Pages in this app</h2>
+<p><strong>Components</strong> -- see a live counter built from a 
+.ts class and .html template</p>
+<p><strong>Bindings</strong> -- interact with all 4 binding types
+in real time</p>
+<p><strong>Services</strong> -- see a service fetch data and hand
+it to a component</p>
+

@@ -1,0 +1,77 @@
+<h1>Bindings</h1>
+<p>Bindings are how your .ts file and .html file talk to each other. There are 4 types.</p>
+
+<h2>1. {{ "{{" }} {{ "}}" }} Interpolation — display a value</h2>
+<p>Puts a value from .ts onto the page as text.</p>
+<pre>
+// .ts
+username = 'Picasso';
+
+// .html
+&lt;h2&gt;Welcome, {{ "{{" }} username {{ "}}" }}&lt;/h2&gt;
+</pre>
+<div class="demo-box">
+  <h3>Live demo</h3>
+  <h2>Welcome, {{ username }}</h2>
+  <input [(ngModel)]="username" placeholder="Change the name...">
+  <p style="font-size:13px; color:#999;">Type above to change what {{ "{{" }} username {{ "}}" }} displays</p>
+</div>
+
+<h2>2. [ ] Property binding — set an HTML attribute</h2>
+<p>Sets an HTML attribute from a .ts value. Used for disabled, src, href, class etc.</p>
+<pre>
+// .ts
+isDisabled = false;
+
+// .html
+&lt;button [disabled]="isDisabled"&gt;Search&lt;/button&gt;
+</pre>
+<div class="demo-box">
+  <h3>Live demo</h3>
+  <button [disabled]="isDisabled">Search</button>
+  <br><br>
+  <button (click)="isDisabled = !isDisabled">
+    Toggle disabled (currently: {{ isDisabled }})
+  </button>
+</div>
+
+<h2>3. ( ) Event binding — listen for a user action</h2>
+<p>Calls a function in .ts when the user does something.</p>
+<pre>
+// .ts
+onSearch() {{ '{' }}
+  console.log('user clicked search');
+{{ '}' }}
+
+// .html
+&lt;button (click)="onSearch()"&gt;Search&lt;/button&gt;
+</pre>
+<div class="demo-box">
+  <h3>Live demo</h3>
+  <button (click)="typedValue = 'button was clicked!'">Click me</button>
+  <p style="margin-top: 1rem;">{{ typedValue }}</p>
+</div>
+
+<h2>4. [( )] Two-way binding — stays in sync both directions</h2>
+<p>The input and the .ts value stay in sync automatically. Needs FormsModule.</p>
+<pre>
+// .ts
+typedValue = '';
+
+// .html
+&lt;input [(ngModel)]="typedValue"&gt;
+&lt;p&gt;{{ "{{" }} typedValue {{ "}}" }}&lt;/p&gt;
+</pre>
+<div class="demo-box">
+  <h3>Live demo</h3>
+  <input [(ngModel)]="typedValue" placeholder="Type anything...">
+  <p>You are typing: <strong>{{ typedValue }}</strong></p>
+</div>
+
+<h2>Quick reference</h2>
+<pre>
+{{ "{{" }} {{ "}}" }}    display text on the page        (TS → page)
+[ ]      set an HTML attribute          (TS → element)
+( )      listen for a user action       (element → TS)
+[( )]    sync input with .ts value      (both directions)
+</pre>

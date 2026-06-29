@@ -1,0 +1,85 @@
+<h1>Services</h1>
+<p>A service is a middleman that handles data fetching and logic so components don't have to. Components stay focused on display — services handle the heavy lifting.</p>
+
+<h2>Why services exist</h2>
+<pre>
+WITHOUT a service — each component fetches its own data:
+  SearchComponent    → calls API
+  AlertsComponent    → calls same API again
+  ProfileComponent   → calls same API again
+
+WITH a service — one place does it:
+  SearchComponent  ──┐
+  AlertsComponent  ──┼──→ MediaService → API
+  ProfileComponent ──┘
+</pre>
+
+<h2>How a service is structured</h2>
+<pre>
+// demo.service.ts
+import {{ '{' }} Injectable {{ '}' }} from '@angular/core';
+
+@Injectable({{ '{' }} providedIn: 'root' {{ '}' }})
+export class DemoService {{ '{' }}
+  getMediaSegments() {{ '{' }}
+    return this.http.get('https://api.digiclips.com/segments');
+  {{ '}' }}
+{{ '}' }}
+</pre>
+
+<h2>How a component uses a service</h2>
+<pre>
+// component.ts
+constructor(private demoService: DemoService) {{ '{' }}{{ '}' }}
+
+fetchData() {{ '{' }}
+  this.results = this.demoService.getMediaSegments();
+{{ '}' }}
+</pre>
+
+<h2>Live demo</h2>
+<p>Click the button — the component asks the service for data, waits, then displays the results.</p>
+
+<div class="demo-box">
+  <h3>Component asking a service for data</h3>
+
+  <button (click)="fetchData()" [disabled]="loading">
+    @if (loading) { Fetching... } @else { Fetch media segments }
+  </button>
+  <button (click)="reset()" style="background:#888">Reset</button>
+
+  @if (loading) {
+    <p style="margin-top:1rem; color:#999;">Contacting service...</p>
+  }
+
+  @if (fetched) {
+    <p style="margin-top:1rem; color:#888; font-size:13px;">
+      Service returned {{ results.length }} results:
+    </p>
+    @for (result of results; track result) {
+      <p style="background:#f5f5f5; padding:8px 12px; border-radius:6px; margin-top:6px; font-size:13px;">
+        {{ result }}
+      </p>
+    }
+  }
+</div>
+
+<h2>The full flow</h2>
+<pre>
+User clicks "Fetch"
+      ↓
+fetchData() runs in component .ts
+      ↓
+component asks DemoService for data
+      ↓
+service returns media segments
+      ↓
+component stores them in this.results
+      ↓
+&#64;for loop in .html displays each one
+</pre>
+
+<h2>Key rules</h2>
+<p><strong>Components never call APIs directly.</strong> Always go through a service.</p>
+<p><strong>Services are injected via the constructor.</strong> Never use new DemoService().</p>
+<p><strong>One service, many components.</strong> Write the logic once, reuse everywhere.</p>

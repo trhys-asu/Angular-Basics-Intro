@@ -1,0 +1,56 @@
+<h1>Components</h1>
+<p>A component is a TypeScript class paired with an HTML template. The class holds data and logic. The template displays it.</p>
+
+<h2>The two files</h2>
+<pre>
+counter.ts        ← the brain (data + logic)
+counter.html      ← the face (what the user sees)
+</pre>
+
+<pre>
+// counter.ts
+export class Counter {{ '{' }}
+  count = 0;
+
+  add()      {{ '{' }} this.count++; {{ '}' }}
+  subtract() {{ '{' }} this.count--; {{ '}' }}
+{{ '}' }}
+</pre>
+
+<pre>
+&lt;!-- counter.html --&gt;
+&lt;h1&gt;{{ "{{" }} count {{ "}}" }}&lt;/h1&gt;
+&lt;button (click)="subtract()"&gt;-&lt;/button&gt;
+&lt;button (click)="add()"&gt;+&lt;/button&gt;
+</pre>
+
+<h2>Live demo</h2>
+<p>This counter IS the code above — running live right now.</p>
+
+<div class="demo-box">
+  <h3>Live counter component</h3>
+  <div style="text-align:center; padding: 1rem 0;">
+    <div style="font-size: 64px; font-weight: 600; margin-bottom: 1rem;">{{ count }}</div>
+    <button (click)="subtract()">-</button>
+    <button (click)="add()">+</button>
+    <button (click)="reset()">Reset</button>
+  </div>
+</div>
+
+<h2>What just happened</h2>
+<pre>
+User clicks +
+      ↓
+(click) calls add() in .ts
+      ↓
+count goes from {{ count - 1 }} to {{ count }}
+      ↓
+{{ "{{" }} count {{ "}}" }} in .html updates instantly
+      ↓
+user sees {{ count }} on the page
+</pre>
+
+<h2>Key rules</h2>
+<p><strong>Data lives in .ts.</strong> The HTML just displays it.</p>
+<p><strong>Logic lives in .ts.</strong> The HTML just calls it.</p>
+<p><strong>They are always paired.</strong> One .ts, one .html, one component.</p>
