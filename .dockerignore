@@ -1,0 +1,7 @@
+#keep img build cleaner and faster
+
+node_modules
+dist
+.anuglar
+.git
+.github
